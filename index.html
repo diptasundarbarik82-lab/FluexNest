@@ -3,110 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FluexNest | Premium Fashion</title>
-    <link rel="stylesheet" href="style.css">
+    <title>FluexNest - Store</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+        h1 { text-align: center; color: #333; }
+        .product-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+        .card { background: white; padding: 15px; border-radius: 8px; width: 220px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+        .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 5px; }
+        .price { color: green; font-weight: bold; font-size: 1.1em; }
+        .btn { background: #28a745; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; }
+    </style>
 </head>
 <body>
 
-<header>
-    <div class="logo">FluexNest</div>
+    <h1>Welcome to FluexNest</h1>
 
-  
-  <nav>
-    <a href="#">Home</a>
-    <a href="#products">Products</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="card">
+            <img src="https://via.placeholder.com/200" alt="Product 1">
+            <h3>Product Name 1</h3>
+            <p class="price">₹999</p>
+            <button class="btn">Buy Now</button>
+        </div>
 
-  <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
-</nav>
-</header>
-
-<section class="hero">
-    <div class="hero-content">
-        <h1>Welcome to FluexNest</h1>
-        <p>Discover Premium Men's & Women's Fashion Collections</p>
-
-        <input type="text" id="searchBox" placeholder="Search Products...">
-
-        <br><br>
-
-        <button onclick="shopNow()">Shop Now</button>
+        <!-- Product 2 -->
+        <div class="card">
+            <img src="https://via.placeholder.com/200" alt="Product 2">
+            <h3>Product Name 2</h3>
+            <p class="price">₹1,499</p>
+            <button class="btn">Buy Now</button>
+        </div>
     </div>
-</section>
-
-<section id="products" class="products">
-
-<h2>Featured Categories</h2>
-
-<div class="product-grid">
-
-<div class="product-card">
-    <img src="images/men.jpg" alt="Men's Fashion">
-    <h3>Men's Fashion</h3>
-    <p class="price">Starting ₹999</p>
-    <button class="add-cart">Add to Cart</button>
-</div>
-
-<div class="product-card">
-    <img src="images/women.jpg" alt="Women's Fashion">
-    <h3>Women's Fashion</h3>
-    <p class="price">Starting ₹799</p>
- <button class="add-cart">Add to Cart</button>
-</div>
-
-<div class="product-card">
-    <img src="images/shoes.jpg" alt="Accessories">
-    <h3>Accessories</h3>
-    <p class="price">Starting ₹499</p>
-   <button class="add-cart">Add to Cart</button>
-</div>
-
-<div class="card">
-<img src="images/bag.jpg" alt="Bag">
-<h3>Bags</h3>
-<p>Premium Hand Bags</p>
-<button class="add-cart">Add to Cart</button>
-</div>
-
-</div>
-
-</section>
-
-<section id="about" class="about">
-
-<h2>About FluexNest</h2>
-
-<p>
-FluexNest is an online fashion marketplace offering premium clothing,
-shoes and accessories with modern design and affordable prices.
-</p>
-
-</section>
-
-<section id="contact" class="contact">
-
-<h2>Contact Us</h2>
-
-<p><strong>CEO:</strong> Diptasundar Barik</p>
-
-<p><strong>Phone:</strong> +91 9777959362</p>
-
-<p><strong>Email:</strong> diptasundarbarik82@gmail.com</p>
-
-<p><strong>GitHub:</strong><br>
-https://github.com/diptasundarbarik82-lab
-</p>
-
-</section>
-
-<footer>
-
-<p>© 2026 FluexNest. All Rights Reserved.</p>
-
-</footer>
-
-<script src="script.js"></script>
 
 </body>
 </html>
