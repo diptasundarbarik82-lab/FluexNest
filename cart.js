@@ -1,6 +1,11 @@
 
+
 function getCart() {
-  return JSON.parse(localStorage.getItem("fluexCart")) || [];
+  try {
+    return JSON.parse(localStorage.getItem("fluexCart")) || [];
+  } catch {
+    return [];
+  }
 }
 
 function saveCart(cart) {
@@ -15,21 +20,22 @@ function addToCart(name, price, image) {
     existing.quantity++;
   } else {
     cart.push({
-      name,
+      name: name,
       price: Number(price),
-      image,
+      image: image,
       quantity: 1
     });
   }
 
   saveCart(cart);
-  alert(name + " added to cart!");
   updateCartCount();
+  alert(name + " added to cart!");
 }
 
 function updateCartCount() {
-  const cart = getCart();
-  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const count = getCart().reduce(
+    (sum, item) => sum + item.quantity, 0
+  );
 
   document.querySelectorAll(".cart-count").forEach(el => {
     el.textContent = count;
@@ -37,8 +43,7 @@ function updateCartCount() {
 }
 
 function removeFromCart(name) {
-  const cart = getCart().filter(item => item.name !== name);
-  saveCart(cart);
+  saveCart(getCart().filter(item => item.name !== name));
   displayCart();
 }
 
@@ -48,28 +53,27 @@ function changeQuantity(name, amount) {
 
   if (item) {
     item.quantity += amount;
-    if (item.quantity <= 0) {
-      saveCart(cart.filter(i => i.name !== name));
-    } else {
-      saveCart(cart);
-    }
   }
 
+  saveCart(cart.filter(item => item.quantity > 0));
   displayCart();
 }
 
 function displayCart() {
   const container = document.getElementById("cart-items");
-  if (!container) return;
+  const totalElement = document.getElementById("cart-total");
+
+  if (!container || !totalElement) return;
 
   const cart = getCart();
   let total = 0;
 
   if (cart.length === 0) {
-    container.innerHTML = "<p>Your cart is empty.</p>";
+    container.innerHTML = "<p>Your cart is empty. Start shopping!</p>";
   } else {
     container.innerHTML = cart.map(item => {
-      total += item.price * item.quantity;
+      const subtotal = item.price * item.quantity;
+      total += subtotal;
 
       return `
         <div class="product-card">
@@ -77,20 +81,20 @@ function displayCart() {
           <h3>${item.name}</h3>
           <p>Price: ₹${item.price}</p>
           <button onclick="changeQuantity('${item.name}', -1)">-</button>
-          ${item.quantity}
+          <span>${item.quantity}</span>
           <button onclick="changeQuantity('${item.name}', 1)">+</button>
-          <p>Subtotal: ₹${item.price * item.quantity}</p>
+          <p>Subtotal: ₹${subtotal}</p>
           <button onclick="removeFromCart('${item.name}')">Remove</button>
         </div>
       `;
     }).join("");
   }
 
-  document.getElementById("cart-total").textContent = "₹" + total;
+  totalElement.textContent = "₹" + total;
   updateCartCount();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function() {
   updateCartCount();
   displayCart();
 });
