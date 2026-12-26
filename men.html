@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,30 +17,34 @@
     <a href="men.html">Men</a>
     <a href="women.html">Women</a>
     <a href="accessories.html">Accessories</a>
-    <a href="cart.html">Cart (0)</a>
+    <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
   </nav>
 </header>
 
 <section>
   <h2>Men's Collection</h2>
-  <p>Upgrade your everyday style.</p>
+  <p>Upgrade your everyday style with FluexNext.</p>
 
   <div class="products">
 
     <div class="product-card">
-      <img src="images/men.jpg" alt="Men's casual fashion">
+      <img src="images/men.jpg" alt="Men's Casual Fashion">
       <h3>Casual Fashion</h3>
-      <p>Explore everyday style.</p>
+      <p>Comfortable everyday fashion.</p>
       <h3>₹999</h3>
-      <button>Add to Cart</button>
+      <button onclick="addToCart('Casual Fashion', 999, 'images/men.jpg')">
+        Add to Cart
+      </button>
     </div>
 
     <div class="product-card">
-      <img src="images/bag.jpg" alt="Men's accessories">
+      <img src="images/bag.jpg" alt="Men's Style Accessories">
       <h3>Style Accessories</h3>
-      <p>Complete your look.</p>
+      <p>Complete your everyday look.</p>
       <h3>₹599</h3>
-      <button>Add to Cart</button>
+      <button onclick="addToCart('Style Accessories', 599, 'images/bag.jpg')">
+        Add to Cart
+      </button>
     </div>
 
   </div>
@@ -49,5 +54,8 @@
   <p>© 2026 FluexNext. All rights reserved.</p>
 </footer>
 
+<script src="cart.js"></script>
+
 </body>
 </html>
+
