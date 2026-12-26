@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,7 +17,7 @@
     <a href="men.html">Men</a>
     <a href="women.html">Women</a>
     <a href="accessories.html">Accessories</a>
-    <a href="cart.html">Cart (0)</a>
+    <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
   </nav>
 </header>
 
@@ -27,19 +28,23 @@
   <div class="products">
 
     <div class="product-card">
-      <img src="images/women.jpg" alt="Women's fashion">
+      <img src="images/women.jpg" alt="Women's Elegant Fashion">
       <h3>Elegant Fashion</h3>
       <p>Style for every occasion.</p>
       <h3>₹1,299</h3>
-      <button>Add to Cart</button>
+      <button onclick="addToCart('Elegant Fashion', 1299, 'images/women.jpg')">
+        Add to Cart
+      </button>
     </div>
 
     <div class="product-card">
-      <img src="images/bag.jpg" alt="Women's handbag">
+      <img src="images/bag.jpg" alt="Women's Fashion Handbag">
       <h3>Fashion Handbag</h3>
       <p>Carry your style everywhere.</p>
       <h3>₹899</h3>
-      <button>Add to Cart</button>
+      <button onclick="addToCart('Fashion Handbag', 899, 'images/bag.jpg')">
+        Add to Cart
+      </button>
     </div>
 
   </div>
@@ -49,6 +54,9 @@
   <p>© 2026 FluexNext. All rights reserved.</p>
 </footer>
 
+<script src="cart.js"></script>
+
 </body>
 </html>
+
 
